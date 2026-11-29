@@ -1,0 +1,10 @@
+{
+  "name": "Billbook",
+  "short_name": "Billbook",
+  "description": "Simple bill book for keeping sales records",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f5f6ff",
+  "theme_color": "#5b4bdb",
+  "icons": []
+}

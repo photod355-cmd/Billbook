@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#5b4bdb">
+  <title>Billbook</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <div><p class="eyebrow">YOUR BUSINESS, ORGANIZED</p><h1>Billbook</h1><p>सभी बिल एक ही जगह</p></div>
+    <div class="hero-icon">₹</div>
+  </header>
+  <main class="wrap">
+    <section class="stats">
+      <article><span>कुल बिल</span><strong id="billCount">0</strong></article>
+      <article><span>कुल बिक्री</span><strong id="salesTotal">₹0</strong></article>
+      <article><span>बाकी रकम</span><strong id="dueTotal">₹0</strong></article>
+    </section>
+    <nav class="tabs" aria-label="मुख्य मेन्यू">
+      <button class="tab active" data-view="bills">सभी बिल</button>
+      <button class="tab" data-view="create">नया बिल +</button>
+    </nav>
+    <section id="billsView">
+      <div class="section-head"><h2>सभी बिल</h2><input id="search" type="search" placeholder="नाम या बिल खोजें"></div>
+      <div id="billList" class="bill-list"></div>
+      <p id="emptyState" class="empty">अभी कोई बिल नहीं है। “नया बिल +” दबाकर पहला बिल बनाएं।</p>
+    </section>
+    <section id="createView" hidden>
+      <h2>नया बिल बनाएं</h2>
+      <form id="billForm" class="form">
+        <label>ग्राहक का नाम<input name="customer" required maxlength="80" placeholder="जैसे: राहुल"></label>
+        <label>तारीख<input name="date" type="date" required></label>
+        <label>सामान / आइटम<input name="item" required maxlength="100" placeholder="जैसे: किराना सामान"></label>
+        <div class="two">
+          <label>मात्रा<input name="quantity" type="number" min="1" step="1" value="1" required></label>
+          <label>कीमत (₹)<input name="price" type="number" min="0" step="0.01" required placeholder="0"></label>
+        </div>
+        <label>पेमेंट स्थिति<select name="status"><option value="Paid">पूरा भुगतान</option><option value="Due">बाकी</option></select></label>
+        <label>आइटम की फोटो (वैकल्पिक)<input name="photo" id="photo" type="file" accept="image/*"></label>
+        <img id="photoPreview" class="photo-preview" alt="फोटो प्रीव्यू" hidden>
+        <button class="primary" type="submit">बिल सेव करें</button>
+      </form>
+    </section>
+  </main>
+  <div id="zoom" class="zoom" hidden role="dialog" aria-label="फोटो बड़ी करके देखें"><button id="closeZoom" aria-label="बंद करें">×</button><img id="zoomImage" alt="बड़ी फोटो"></div>
+  <script src="script.js"></script>
+</body>
+</html>
